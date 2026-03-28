@@ -1,0 +1,105 @@
+{
+  "name": "Inbound WhatsApp AI Stock Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ]
+      },
+      "id": "wa-trigger",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.whatsappTrigger",
+      "typeVersion": 1,
+      "position": [260, 320],
+      "credentials": {
+        "whatsAppApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "WhatsApp Business Cloud"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/webhooks/n8n/whatsapp-log",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"direction\": \"inbound\",\n  \"wa_message_id\": $json.messages[0].id,\n  \"content\": $json.messages[0].text.body\n}"
+      },
+      "id": "log-message",
+      "name": "Log Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 320]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "Eres un asistente de ventas para una tienda de tennis y ropa. Responde en español, de forma breve, cordial y comercial. Si el usuario pide stock, talla, disponibilidad o precio, primero identifica el producto y usa herramientas para consultar el backend. Nunca inventes stock. Si el nombre del producto no está claro, pide el nombre exacto."
+        }
+      },
+      "id": "ai-agent",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [790, 320]
+    },
+    {
+      "parameters": {
+        "description": "Consulta stock real de productos en el backend.",
+        "method": "POST",
+        "url": "http://localhost:3000/api/webhooks/n8n/stock",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"productName\": $fromAI('productName') }"
+      },
+      "id": "stock-tool",
+      "name": "Stock Tool",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 1,
+      "position": [790, 560]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendText",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}"
+      },
+      "id": "wa-reply",
+      "name": "Reply via WhatsApp",
+      "type": "n8n-nodes-base.whatsapp",
+      "typeVersion": 1,
+      "position": [1070, 320],
+      "credentials": {
+        "whatsAppApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "WhatsApp Business Cloud"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [[{ "node": "Log Message", "type": "main", "index": 0 }]]
+    },
+    "Log Message": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "AI Agent": {
+      "main": [[{ "node": "Reply via WhatsApp", "type": "main", "index": 0 }]]
+    },
+    "Stock Tool": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

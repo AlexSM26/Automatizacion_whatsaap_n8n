@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStep | Tennis y ropa con atención por WhatsApp</title>
+  <meta name="description" content="Landing page profesional para una tienda de tennis y ropa con automatización vía n8n, IA y WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="brand">BlackStore</div>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Automatización + WhatsApp + IA</span>
+          <h1>Vende tennis y ropa desde una landing profesional</h1>
+          <p>
+            Tus clientes pueden ver productos, solicitar información, consultar stock y seguir la conversación por WhatsApp con respuestas automáticas.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Ver productos</a>
+            <a href="#contacto" class="btn btn-secondary">Obtener información</a>
+          </div>
+          <ul class="hero-points">
+            <li>Formulario conectado a base de datos</li>
+            <li>Disparo de automatización con n8n</li>
+            <li>Respuesta por WhatsApp con IA</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <div class="phone-mockup">
+            <div class="phone-top"></div>
+            <div class="chat-bubble incoming">Hola, quiero saber si tienen el Urban Runner X en stock.</div>
+            <div class="chat-bubble outgoing">¡Hola! Sí, puedo ayudarte. Estoy consultando disponibilidad y tallas ahora mismo.</div>
+            <div class="chat-bubble incoming">Perfecto, también quiero el precio.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag">Catálogo</span>
+            <h2>Productos destacados</h2>
+          </div>
+          <button id="reloadProductsBtn" class="btn btn-secondary btn-small">Actualizar catálogo</button>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section muted-section">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="section-tag">¿Qué logra este proyecto?</span>
+          <h2>Una experiencia más profesional y escalable</h2>
+        </div>
+        <div class="benefits-grid">
+          <article class="info-card">
+            <h3>Captación de clientes</h3>
+            <p>La landing convierte visitantes en leads mediante un formulario simple y directo.</p>
+          </article>
+          <article class="info-card">
+            <h3>Automatización real</h3>
+            <p>n8n recibe el lead, arma el flujo y envía el mensaje al WhatsApp del cliente.</p>
+          </article>
+          <article class="info-card">
+            <h3>Stock confiable</h3>
+            <p>La IA no inventa; consulta el backend antes de responder disponibilidad o precio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-tag">Formulario</span>
+          <h2>Solicita información por WhatsApp</h2>
+          <p>
+            Completa tus datos y te contactamos con información del producto. Si luego preguntas por stock o tallas, la automatización puede seguir la conversación.
+          </p>
+          <div class="contact-highlights">
+            <div class="mini-card">
+              <strong>Ideal para:</strong>
+              <span>Tennis, streetwear, ropa deportiva y catálogos pequeños o medianos.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Respuestas:</strong>
+              <span>Mensajes iniciales, preguntas frecuentes y consulta de inventario.</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="leadForm" class="lead-form">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="name">Nombre</label>
+              <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+            </div>
+            <div class="field-group">
+              <label for="phone">WhatsApp</label>
+              <input id="phone" name="phone" type="tel" placeholder="88887777" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="email">Correo</label>
+              <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" />
+            </div>
+            <div class="field-group">
+              <label for="interest_type">Interés</label>
+              <select id="interest_type" name="interest_type">
+                <option value="tenis">Tennis</option>
+                <option value="ropa">Ropa</option>
+                <option value="general">General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group full-width">
+              <label for="product_id">ID del producto</label>
+              <input id="product_id" name="product_id" type="number" placeholder="Se completa al dar clic en un producto" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group full-width">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="5" placeholder="Quiero saber precio, tallas y disponibilidad"></textarea>
+            </div>
+          </div>
+
+          <button id="submitBtn" class="btn btn-primary full-btn" type="submit">Obtener información</button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>UrbanStep</strong>
+        <p>Proyecto base para ventas con landing page, Node.js, MySQL, n8n, WhatsApp e IA.</p>
+      </div>
+      <div>
+        <span>Hecho con arquitectura modular</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/products.js"></script>
+  <script src="./js/form.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "name": "Lead to WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "lead-whatsapp",
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      },
+      "id": "webhook-lead",
+      "name": "Webhook Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "jsonOutput": "={\n  \"customerName\": $json.body.lead.name,\n  \"phone\": $json.body.lead.phone,\n  \"message\": `Hola ${$json.body.lead.name}, gracias por escribirnos. Ya recibimos tu interés en ${$json.body.lead.interest_type}. Si deseas, responde este mensaje para consultar stock, precio o tallas disponibles.`\n}"
+      },
+      "id": "set-payload",
+      "name": "Set WhatsApp Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendText",
+        "recipientPhoneNumber": "={{ $json.phone }}",
+        "textBody": "={{ $json.message }}"
+      },
+      "id": "wa-send",
+      "name": "Send WhatsApp",
+      "type": "n8n-nodes-base.whatsapp",
+      "typeVersion": 1,
+      "position": [760, 300],
+      "credentials": {
+        "whatsAppApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "WhatsApp Business Cloud"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": true, \"message\": \"Lead procesado por n8n\" }"
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1020, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Lead": {
+      "main": [[{ "node": "Set WhatsApp Payload", "type": "main", "index": 0 }]]
+    },
+    "Set WhatsApp Payload": {
+      "main": [[{ "node": "Send WhatsApp", "type": "main", "index": 0 }]]
+    },
+    "Send WhatsApp": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
